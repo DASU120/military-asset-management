@@ -2,9 +2,6 @@
 
 An **enterprise-grade, full-stack platform** for tracking critical military assets (vehicles, weapons, ammunition) across multiple military bases. MAMS delivers real-time inventory visibility, atomic cross-base transfers, strict audit trails, and granular Role-Based Access Control (RBAC).
 
-> **Live Demo:** _[Add your Vercel link after deployment]_  
-> **API Base URL:** _[Add your Render link after deployment]_
-
 ---
 
 ## Key Features
