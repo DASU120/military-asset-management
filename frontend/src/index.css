@@ -1,0 +1,307 @@
+/* Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================================
+   MAMS Theme Variables
+================================ */
+:root {
+  --mams-primary: #2563eb;
+  --mams-primary-dark: #1d4ed8;
+  --mams-dark: #0f172a;
+  --mams-dark-2: #1e293b;
+  --mams-border: #e5e7eb;
+  --mams-text: #0f172a;
+  --mams-muted: #6b7280;
+  --mams-bg: #f1f5f9;
+}
+
+/* ================================
+   Base Styles
+================================ */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background-color: var(--mams-bg);
+  color: var(--mams-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/* ================================
+   Scrollbar Styling
+================================ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ================================
+   Reusable Component Classes
+================================ */
+@layer components {
+
+  /* App shell */
+  .mams-app-shell {
+    @apply flex h-screen overflow-hidden;
+  }
+
+  .mams-main-content {
+    @apply flex-1 overflow-y-auto;
+  }
+
+  /* Sidebar */
+  .mams-sidebar {
+    @apply w-64 bg-slate-900 text-white flex flex-col;
+  }
+
+  .mams-sidebar-brand {
+    @apply p-6 text-xl font-bold border-b border-slate-700;
+  }
+
+  .mams-sidebar-nav {
+    @apply flex-1 p-4 space-y-2;
+  }
+
+  .mams-sidebar-link {
+    @apply flex items-center gap-3 p-3 rounded-lg transition hover:bg-slate-800;
+  }
+
+  .mams-sidebar-link-active {
+    @apply bg-blue-600 hover:bg-blue-600;
+  }
+
+  .mams-sidebar-footer {
+    @apply p-4 border-t border-slate-700 text-sm text-slate-400;
+  }
+
+  /* Page */
+  .mams-page {
+    @apply p-8;
+  }
+
+  .mams-page-title {
+    @apply text-3xl font-bold mb-6 text-slate-900;
+  }
+
+  .mams-page-subtitle {
+    @apply text-sm text-gray-500 mb-6;
+  }
+
+  /* Cards */
+  .mams-card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100;
+  }
+
+  .mams-card-header {
+    @apply p-4 border-b border-gray-100 font-semibold text-slate-800;
+  }
+
+  .mams-card-body {
+    @apply p-6;
+  }
+
+  /* Stat cards */
+  .mams-stat-card {
+    @apply bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-500;
+  }
+
+  .mams-stat-card-green {
+    @apply border-emerald-600;
+  }
+
+  .mams-stat-card-purple {
+    @apply border-purple-600;
+  }
+
+  .mams-stat-card-red {
+    @apply border-red-500;
+  }
+
+  .mams-stat-label {
+    @apply text-gray-500 font-medium;
+  }
+
+  .mams-stat-value {
+    @apply text-3xl font-bold mt-2;
+  }
+
+  /* Forms */
+  .mams-form-grid {
+    @apply grid grid-cols-1 md:grid-cols-4 gap-4;
+  }
+
+  .mams-input,
+  .mams-select,
+  .mams-textarea {
+    @apply w-full p-3 border border-gray-300 rounded-lg outline-none transition;
+  }
+
+  .mams-input:focus,
+  .mams-select:focus,
+  .mams-textarea:focus {
+    @apply border-blue-500 ring-2 ring-blue-200;
+  }
+
+  .mams-label {
+    @apply block text-sm font-medium text-gray-600 mb-1;
+  }
+
+  /* Buttons */
+  .mams-btn {
+    @apply px-4 py-3 rounded-lg font-semibold transition;
+  }
+
+  .mams-btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700;
+  }
+
+  .mams-btn-dark {
+    @apply bg-slate-800 text-white hover:bg-slate-700;
+  }
+
+  .mams-btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700;
+  }
+
+  .mams-btn-outline {
+    @apply border border-gray-300 text-slate-700 hover:bg-gray-50;
+  }
+
+  /* Tables */
+  .mams-table-container {
+    @apply bg-white rounded-xl shadow-sm overflow-hidden;
+  }
+
+  .mams-table {
+    @apply w-full text-left;
+  }
+
+  .mams-table thead {
+    @apply bg-gray-50 border-b border-gray-200;
+  }
+
+  .mams-table th {
+    @apply p-4 text-sm font-semibold text-gray-600;
+  }
+
+  .mams-table td {
+    @apply p-4 text-sm text-slate-700 border-b border-gray-100;
+  }
+
+  .mams-table tbody tr:hover {
+    @apply bg-gray-50;
+  }
+
+  /* Modal */
+  .mams-modal-overlay {
+    @apply fixed inset-0 bg-black/50 flex items-center justify-center z-50;
+  }
+
+  .mams-modal {
+    @apply bg-white p-6 rounded-xl shadow-xl w-full max-w-md;
+  }
+
+  .mams-modal-title {
+    @apply text-lg font-bold mb-4 text-slate-900;
+  }
+
+  /* Auth */
+  .mams-auth-wrapper {
+    @apply min-h-screen flex items-center justify-center bg-slate-900;
+  }
+
+  .mams-auth-card {
+    @apply bg-white p-8 rounded-xl shadow-2xl w-full max-w-md;
+  }
+
+  .mams-auth-title {
+    @apply text-2xl font-bold text-center mb-6 text-slate-800;
+  }
+
+  .mams-auth-error {
+    @apply text-red-500 text-sm mb-4 text-center;
+  }
+}
+
+
+/* ================================================
+   ADDITIONAL SEMANTIC CLASSES
+================================================ */
+.mams-sidebar-brand { display: flex; align-items: center; gap: 0.5rem; }
+.mams-page-title { display: flex; align-items: center; gap: 0.5rem; }
+
+.mams-stat-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+@media (min-width: 768px) {
+  .mams-stat-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.mams-stat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+.mams-stat-icon { color: #94a3b8; }
+.mams-stat-clickable { cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.mams-stat-clickable:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); }
+
+.mams-filter-bar { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.mams-filter-bar .mams-select { width: auto; min-width: 220px; }
+
+.mams-btn-block { width: 100%; }
+.mams-form-card { margin-bottom: 2rem; }
+
+.mams-auth-form { display: flex; flex-direction: column; gap: 0.9rem; }
+.mams-auth-icon { display: flex; justify-content: center; margin-bottom: 1rem; color: #2563eb; }
+.mams-auth-hint { margin-top: 1rem; font-size: 0.75rem; color: #6b7280; text-align: center; }
+
+.mams-logout-btn { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; color: #f87171; font-size: 0.875rem; }
+.mams-logout-btn:hover { color: #fca5a5; }
+.mams-user-name { color: #ffffff; font-weight: 600; }
+.mams-user-role { font-size: 0.75rem; }
+
+.mams-modal-body { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.25rem; }
+.mams-modal-row { display: flex; justify-content: space-between; font-size: 0.9rem; color: #334155; }
+.mams-modal-total { border-top: 1px solid #e5e7eb; padding-top: 0.6rem; font-weight: 700; color: #0f172a; }
+.mams-value-green { color: #16a34a; font-weight: 600; }
+.mams-value-red { color: #dc2626; font-weight: 600; }
+
+.mams-empty { color: #6b7280; padding: 2rem 0; }
+.mams-empty-cell { text-align: center; color: #6b7280; }
+.mams-cell-bold { font-weight: 700; }
+.mams-cell-muted { color: #6b7280; font-size: 0.8rem; }
